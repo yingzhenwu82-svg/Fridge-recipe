@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冰箱救星｜清冰箱客製化食譜</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">清冰箱料理產生器</div>
+      <h1>冰箱救星</h1>
+      <p class="subtitle">輸入冰箱剩下的食材，為你量身打造食譜，解決「今天吃什麼」的煩惱。</p>
+    </header>
+
+    <main>
+      <section class="card input-section">
+        <h2>1. 你冰箱裡有哪些食材？</h2>
+        <div class="input-row">
+          <input
+            type="text"
+            id="ingredientInput"
+            placeholder="輸入食材後按 Enter 或點擊新增（例如：雞蛋、番茄、豆腐）"
+            autocomplete="off"
+          />
+          <button id="addBtn" class="btn btn-primary">新增</button>
+        </div>
+
+        <div class="quick-picks">
+          <span class="label">快速點選：</span>
+          <div id="quickChips" class="chip-list"></div>
+        </div>
+
+        <div class="selected-area">
+          <div class="selected-header">
+            <span class="label">已加入的食材（<span id="selectedCount">0</span>）</span>
+            <button id="clearBtn" class="btn-link">全部清空</button>
+          </div>
+          <div id="selectedTags" class="tag-list">
+            <p class="empty-hint">尚未加入任何食材，先輸入或點選上方的食材吧！</p>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <div class="option-group">
+            <label for="styleSelect">偏好的料理類型</label>
+            <select id="styleSelect">
+              <option value="all">不限風格（由系統推薦）</option>
+              <option value="快炒">家常快炒</option>
+              <option value="湯品">暖胃湯品</option>
+              <option value="飯麵">蓋飯／炒飯／拌麵</option>
+              <option value="懶人">懶人一鍋到底／煎烤</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="generateBtn" class="btn btn-primary btn-lg">幫我客製化食譜</button>
+          <button id="randomBtn" class="btn btn-secondary btn-lg">不知道吃什麼？隨機來一道</button>
+        </div>
+      </section>
+
+      <section id="resultSection" class="results-section hidden">
+        <div class="section-header">
+          <h2 id="resultTitle">為你推薦的食譜</h2>
+          <button id="showFavoritesBtn" class="btn btn-outline">
+            查看我的收藏（<span id="favCount">0</span>）
+          </button>
+        </div>
+        <div id="recipeList" class="recipe-grid"></div>
+      </section>
+
+      <section id="favoriteSection" class="results-section hidden">
+        <div class="section-header">
+          <h2>我的收藏食譜</h2>
+          <button id="backToResultsBtn" class="btn btn-outline">返回推薦結果</button>
+        </div>
+        <div id="favoriteList" class="recipe-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>把冰箱裡的每一樣食材都變成美味的一餐。</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
